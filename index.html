@@ -1,0 +1,424 @@
+
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infotexte: Wissen, Informationen und interessante Themen entdecken</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --bg:#f6f2eb;
+  --dark:#292522;
+  --wine:#873d48;
+  --rose:#ead8d3;
+  --muted:#77706b;
+  --line:#ded6cc;
+}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,sans-serif;
+  background:var(--bg);
+  color:var(--dark);
+  overflow-x:hidden;
+}
+.cursor{
+  width:15px;height:15px;border-radius:50%;
+  background:var(--wine);
+  position:fixed;pointer-events:none;
+  z-index:100;transform:translate(-50%,-50%);
+}
+header{
+  padding:24px 8%;
+  display:flex;justify-content:space-between;
+  align-items:center;border-bottom:1px solid var(--line);
+}
+.brand{
+  font-size:23px;font-weight:800;
+  letter-spacing:-1px;
+}
+.brand span{color:var(--wine)}
+nav{display:flex;gap:28px}
+nav a{
+  color:var(--dark);font-size:13px;
+  text-decoration:none;
+}
+.hero{
+  padding:95px 9% 100px;
+  display:grid;grid-template-columns:1.15fr .85fr;
+  align-items:center;gap:55px;
+}
+.kicker{
+  color:var(--wine);font-size:12px;
+  font-weight:bold;letter-spacing:3px;
+  text-transform:uppercase;margin-bottom:23px;
+}
+h1{
+  font-size:clamp(45px,6.5vw,82px);
+  letter-spacing:-4px;line-height:1.02;
+  max-width:700px;
+}
+h1 em{color:var(--wine);font-style:normal}
+.hero p{
+  color:var(--muted);font-size:17px;
+  line-height:1.85;margin-top:25px;
+  max-width:540px;
+}
+.hero-visual{
+  height:390px;background:var(--rose);
+  border-radius:180px 180px 20px 20px;
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:center;
+}
+.paper{
+  width:220px;height:270px;
+  background:#fffdf8;border-radius:5px;
+  transform:rotate(-7deg);
+  padding:25px 20px;
+  box-shadow:15px 20px 40px #59332b25;
+  animation:float 5s ease-in-out infinite;
+}
+.paper-line{
+  height:7px;background:#e5dcd2;
+  margin:13px 0;border-radius:5px;
+}
+.paper-line.short{width:60%}
+.paper-title{
+  font-size:21px;font-weight:800;
+  color:var(--wine);margin-bottom:20px;
+}
+.paper-box{
+  height:65px;background:#f1e4df;
+  margin:18px 0;border-radius:4px;
+}
+.circle{
+  position:absolute;width:105px;height:105px;
+  border:1px solid var(--wine);
+  border-radius:50%;right:20px;top:35px;
+}
+.circle:after{
+  content:"";position:absolute;
+  width:15px;height:15px;background:var(--wine);
+  border-radius:50%;top:10px;left:12px;
+}
+.stamp{
+  position:absolute;bottom:38px;left:15px;
+  background:var(--wine);color:white;
+  padding:14px 19px;font-size:11px;
+  letter-spacing:2px;transform:rotate(-5deg);
+}
+@keyframes float{
+  0%,100%{transform:rotate(-7deg) translateY(0)}
+  50%{transform:rotate(-4deg) translateY(-12px)}
+}
+.article-wrap{
+  max-width:1100px;margin:auto;
+  padding:40px 7% 100px;
+}
+.article{
+  max-width:790px;margin:auto;
+}
+.article h2{
+  font-size:34px;letter-spacing:-1.3px;
+  margin:55px 0 20px;
+}
+.article p{
+  font-size:16px;line-height:1.95;
+  color:#625c56;margin-bottom:22px;
+}
+.article a{
+  color:var(--wine);
+  font-weight:bold;
+  text-decoration:underline;
+  text-underline-offset:4px;
+}
+.quote{
+  padding:30px 32px;margin:35px 0;
+  background:var(--rose);
+  border-left:5px solid var(--wine);
+  font-size:20px;line-height:1.65;
+  color:var(--dark);
+}
+.topic-intro{
+  margin:75px 0 30px;
+}
+.topic-intro h2{
+  font-size:35px;letter-spacing:-1px;
+  margin-bottom:12px;
+}
+.topic-intro p{
+  color:var(--muted);line-height:1.7;
+}
+.topic-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:17px;
+}
+.topic{
+  min-height:205px;padding:27px;
+  background:#fffdf8;border:1px solid var(--line);
+  border-radius:13px;
+  transition:transform .35s,background .35s;
+}
+.topic:hover{
+  transform:translateY(-7px);
+  background:#f0e3df;
+}
+.topic-number{
+  font-size:12px;color:var(--wine);
+  font-weight:bold;letter-spacing:2px;
+}
+.topic h3{font-size:23px;margin:23px 0 12px}
+.topic p{
+  font-size:14px;line-height:1.7;
+  color:var(--muted);
+}
+.sticky-area{margin:85px 0 50px}
+.sticky-card{
+  position:sticky;top:95px;
+  min-height:255px;padding:34px;
+  border-radius:15px;margin-bottom:22px;
+  display:flex;flex-direction:column;
+  justify-content:space-between;
+  box-shadow:0 15px 35px #29252212;
+}
+.sticky-card:nth-child(1){
+  background:#873d48;color:white;
+}
+.sticky-card:nth-child(2){
+  background:#e8d9c9;color:var(--dark);top:115px;
+}
+.sticky-card:nth-child(3){
+  background:#35312e;color:white;top:135px;
+}
+.sticky-card small{
+  font-size:11px;letter-spacing:2px;
+  text-transform:uppercase;opacity:.75;
+}
+.sticky-card h3{
+  font-size:clamp(27px,4vw,43px);
+  max-width:540px;letter-spacing:-1.5px;
+}
+.sticky-card p{
+  font-size:14px;line-height:1.7;
+  max-width:500px;opacity:.8;
+}
+.final-box{
+  margin-top:65px;padding:40px;
+  background:#292522;color:white;
+  border-radius:15px;
+}
+.final-box h2{font-size:30px;margin-bottom:17px}
+.final-box p{color:#d8cec7}
+footer{
+  border-top:1px solid var(--line);
+  padding:30px 8%;display:flex;
+  justify-content:space-between;
+  color:var(--muted);font-size:12px;
+}
+.reveal{
+  opacity:0;transform:translateY(30px);
+  transition:opacity .8s ease,transform .8s ease;
+}
+.reveal.show{opacity:1;transform:translateY(0)}
+@media(max-width:750px){
+  header{padding:20px 6%}
+  nav{display:none}
+  .hero{
+    grid-template-columns:1fr;
+    padding:65px 7%;
+  }
+  .hero-visual{height:310px}
+  h1{letter-spacing:-2px}
+  .article-wrap{padding:20px 7% 70px}
+  .article h2{font-size:28px}
+  .topic-grid{grid-template-columns:1fr}
+  .sticky-card{min-height:230px;padding:25px}
+  .final-box{padding:28px}
+  footer{flex-direction:column;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{
+    animation:none!important;
+    transition:none!important;
+    scroll-behavior:auto!important;
+  }
+  .reveal{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor"></div>
+
+<header>
+  <div class="brand">INFO<span>WELT</span></div>
+  <nav>
+    <a href="#wissen">Wissen</a>
+    <a href="#themen">Themen</a>
+    <a href="#entdecken">Entdecken</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="reveal">
+    <div class="kicker">Informationen · Wissen · Perspektiven</div>
+    <h1>Die Welt verstehen. <em>Wissen entdecken.</em></h1>
+    <p>
+      Gute Informationen machen komplexe Themen verständlicher.
+      Wer neugierig bleibt, entdeckt neue Perspektiven, lernt
+      unterschiedliche Zusammenhänge kennen und erweitert
+      Schritt für Schritt seinen eigenen Horizont.
+    </p>
+  </div>
+
+  <div class="hero-visual reveal">
+    <div class="circle"></div>
+    <div class="paper">
+      <div class="paper-title">Wissen kompakt</div>
+      <div class="paper-line"></div>
+      <div class="paper-line short"></div>
+      <div class="paper-box"></div>
+      <div class="paper-line"></div>
+      <div class="paper-line"></div>
+      <div class="paper-line short"></div>
+    </div>
+    <div class="stamp">NEUES ENTDECKEN</div>
+  </div>
+</section>
+
+<main class="article-wrap">
+<article class="article" id="wissen">
+
+<h2 class="reveal">Warum frei zugängliche Informationen wichtig sind</h2>
+
+<p class="reveal">
+Im Internet gibt es täglich neue Entwicklungen, interessante Geschichten und hilfreiche Erklärungen zu nahezu jedem Lebensbereich. Von digitalen Technologien über persönliche Finanzen bis hin zu Kultur und Unterhaltung suchen Menschen nach verständlichen Inhalten, die ihnen bei der Orientierung helfen. Eine gute Informationsquelle zeichnet sich dabei nicht nur durch eine große Themenauswahl aus, sondern auch durch eine übersichtliche Präsentation.
+</p>
+
+<p class="reveal">
+Genau diesen breiten Informationsgedanken greift <a href="https://www.infotexte.de/" target="_blank" rel="noopener noreferrer">www.infotexte.de</a> auf. Die Website präsentiert frei zugängliche Informationen und Nachrichten zu verschiedenen Themengebieten. Dazu gehören unter anderem Computer und Internet, Smartphones, Finanzen, Medien sowie weitere Bereiche des täglichen Lebens. Das vielseitige Themenspektrum macht die Plattform zu einem interessanten Anlaufpunkt für Leser, die unterschiedliche Inhalte an einem Ort entdecken möchten.
+</p>
+
+<h2 class="reveal">Wissen beginnt mit Neugier</h2>
+
+<p class="reveal">
+Viele Fragen entstehen ganz spontan. Ein neues Smartphone weckt Interesse an technischen Funktionen, eine Nachricht führt zu weiteren Recherchen oder ein Begriff aus dem Finanzbereich macht neugierig auf wirtschaftliche Zusammenhänge. Solche kleinen Entdeckungen können der Anfang eines umfassenderen Lernprozesses sein.
+</p>
+
+<p class="reveal">
+Informative Online-Artikel helfen dabei, erste Antworten zu finden und sich mit einem Thema vertraut zu machen. Besonders hilfreich sind Texte, die Fachbegriffe erklären, wichtige Hintergründe liefern und verschiedene Aspekte verständlich miteinander verbinden. Leser können dadurch besser einschätzen, welche Informationen für ihre eigene Fragestellung relevant sind.
+</p>
+
+<div class="quote reveal">
+„Wer regelmäßig neue Themen entdeckt, erweitert nicht nur sein Wissen, sondern entwickelt auch einen besseren Blick für Zusammenhänge.“
+</div>
+
+<section class="topic-intro reveal" id="themen">
+<h2>Viele Themen, neue Perspektiven</h2>
+<p>Unterschiedliche Wissensbereiche bieten verschiedene Möglichkeiten, den eigenen Horizont zu erweitern.</p>
+</section>
+
+<div class="topic-grid">
+  <div class="topic reveal">
+    <div class="topic-number">01 / DIGITAL</div>
+    <h3>Technologie</h3>
+    <p>Computer, Internet und digitale Entwicklungen verändern die Art, wie Menschen arbeiten, kommunizieren und Informationen nutzen.</p>
+  </div>
+
+  <div class="topic reveal">
+    <div class="topic-number">02 / MOBILE</div>
+    <h3>Smartphones</h3>
+    <p>Mobile Geräte verbinden Unterhaltung, Kommunikation und praktische Anwendungen in einem einzigen digitalen Begleiter.</p>
+  </div>
+
+  <div class="topic reveal">
+    <div class="topic-number">03 / FINANZEN</div>
+    <h3>Geld und Vorsorge</h3>
+    <p>Informationen zu Finanzierung, Versicherungen und Sparmöglichkeiten können helfen, finanzielle Fragestellungen besser zu verstehen.</p>
+  </div>
+
+  <div class="topic reveal">
+    <div class="topic-number">04 / KULTUR</div>
+    <h3>Medien und Alltag</h3>
+    <p>Unterhaltung, Medien und gesellschaftliche Entwicklungen zeigen, wie vielfältig moderne Informationsangebote sein können.</p>
+  </div>
+</div>
+
+<h2 class="reveal">Informationen richtig einordnen</h2>
+
+<p class="reveal">
+Nicht jede Information im Internet ist automatisch vollständig oder aktuell. Deshalb lohnt es sich, bei wichtigen Entscheidungen mehrere Quellen miteinander zu vergleichen. Besonders bei finanziellen, gesundheitlichen oder technischen Fragen sollten Leser auf nachvollziehbare Angaben, Veröffentlichungsdaten und fachlich geeignete Quellen achten.
+</p>
+
+<p class="reveal">
+Ein informativer Artikel kann einen guten Einstieg in ein Thema bieten. Für eine fundierte Entscheidung ist es jedoch sinnvoll, zusätzliche Informationen einzuholen und unterschiedliche Perspektiven zu berücksichtigen. Kritisches Lesen gehört deshalb genauso zur digitalen Informationskompetenz wie die Fähigkeit, interessante Inhalte überhaupt zu finden.
+</p>
+
+<section class="sticky-area" id="entdecken">
+  <div class="topic-intro reveal">
+    <h2>Der Weg zu mehr Wissen</h2>
+    <p>Drei einfache Schritte für einen bewussteren Umgang mit digitalen Informationen.</p>
+  </div>
+
+  <div class="sticky-card">
+    <small>Schritt 01 · Interesse</small>
+    <h3>Fragen stellen und neue Themen entdecken.</h3>
+    <p>Neugier ist der Ausgangspunkt für jede Recherche und eröffnet neue Blickwinkel auf bekannte Themen.</p>
+  </div>
+
+  <div class="sticky-card">
+    <small>Schritt 02 · Recherche</small>
+    <h3>Hintergründe verstehen und Quellen vergleichen.</h3>
+    <p>Unterschiedliche Informationen helfen dabei, Zusammenhänge zu erkennen und Aussagen besser einzuordnen.</p>
+  </div>
+
+  <div class="sticky-card">
+    <small>Schritt 03 · Wissen</small>
+    <h3>Erkenntnisse im Alltag sinnvoll nutzen.</h3>
+    <p>Gut eingeordnetes Wissen unterstützt Gespräche, persönliche Interessen und fundierte Entscheidungen.</p>
+  </div>
+</section>
+
+<div class="final-box reveal">
+  <h2>Neugierig bleiben lohnt sich</h2>
+  <p>
+    Eine vielseitige Informationslandschaft bietet jeden Tag neue
+    Möglichkeiten, interessante Themen kennenzulernen. Wer offen
+    für unterschiedliche Wissensbereiche bleibt, kann seine
+    Perspektive erweitern und Entwicklungen bewusster verfolgen.
+    Verständliche Informationen sind dabei ein wertvoller erster Schritt.
+  </p>
+</div>
+
+</article>
+</main>
+
+<footer>
+  <span>INFOWELT · Wissen und Informationen</span>
+  <span>Technologie · Finanzen · Medien · Alltag</span>
+</footer>
+
+<script>
+const cursor=document.querySelector(".cursor");
+
+document.addEventListener("mousemove",e=>{
+  cursor.style.left=e.clientX+"px";
+  cursor.style.top=e.clientY+"px";
+});
+
+const revealObserver=new IntersectionObserver(entries=>{
+  entries.forEach(entry=>{
+    if(entry.isIntersecting){
+      entry.target.classList.add("show");
+      revealObserver.unobserve(entry.target);
+    }
+  });
+},{threshold:0.12});
+
+document.querySelectorAll(".reveal").forEach(element=>{
+  revealObserver.observe(element);
+});
+</script>
+
+</body>
+</html>
